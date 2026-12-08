@@ -19,6 +19,34 @@ namespace Lab4App
             titleLabel.AutoSize = true;
             titleLabel.Location = new Point(20, 20);
             Controls.Add(titleLabel);
+
+            var openButton = new Button
+            {
+                Text = "Открыть вторую форму",
+                Location = new Point(20, 80),
+                Size = new Size(180, 32)
+            };
+            openButton.Click += OpenSecondForm;
+            Controls.Add(openButton);
+
+            var exitButton = new Button
+            {
+                Text = "Выход",
+                Location = new Point(220, 80),
+                Size = new Size(120, 32)
+            };
+            exitButton.Click += (s, e) => Close();
+            Controls.Add(exitButton);
+        }
+
+        private void OpenSecondForm(object sender, EventArgs e)
+        {
+            Hide();
+            using (var second = new SecondForm())
+            {
+                second.ShowDialog();
+            }
+            Show();
         }
     }
 }
