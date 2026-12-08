@@ -14,7 +14,7 @@ namespace Lab4App
             Size = new Size(420, 260);
             StartPosition = FormStartPosition.CenterScreen;
 
-            titleLabel.Text = "Главная форма";
+            titleLabel.Text = "Главная форма: авторизация";
             titleLabel.Font = new Font("Segoe UI", 14, FontStyle.Bold);
             titleLabel.AutoSize = true;
             titleLabel.Location = new Point(20, 20);
