@@ -14,7 +14,7 @@ namespace Lab4App
             Size = new Size(420, 260);
             StartPosition = FormStartPosition.CenterScreen;
 
-            titleLabel.Text = "Главная форма: авторизация";
+            titleLabel.Text = "Главная форма: авторизация + тест";
             titleLabel.Font = new Font("Segoe UI", 14, FontStyle.Bold);
             titleLabel.AutoSize = true;
             titleLabel.Location = new Point(20, 20);
@@ -37,6 +37,18 @@ namespace Lab4App
             };
             exitButton.Click += (s, e) => Close();
             Controls.Add(exitButton);
+
+            var testButton = new Button
+            {
+                Text = "Пройти тест",
+                Location = new Point(20, 130),
+                Size = new Size(180, 32)
+            };
+            testButton.Click += (s, e) =>
+            {
+                using (var test = new TestForm()) test.ShowDialog();
+            };
+            Controls.Add(testButton);
         }
 
         private void OpenSecondForm(object sender, EventArgs e)
